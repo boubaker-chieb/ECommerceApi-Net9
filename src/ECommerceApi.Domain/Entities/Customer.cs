@@ -8,11 +8,11 @@ public class Customer : BaseEntity
     public Email Email { get; set; }
     public Address Address { get; set; }
     public bool IsActive { get; set; }
-    private IList<Order> _orders = new();
-    public IReadOnlyCollection<Order> Orders = _orders.AsReadOnly();
+    private List<Order> _orders = new();
+    public IReadOnlyCollection<Order> Orders => _orders.AsReadOnly();
 
     private Customer() { } // EF Core
-    public Customer(string firstName, string lastName, string email, Address adress)
+    public Customer(string firstName, string lastName, Email email, Address adress)
     {
         Firsname = firstName;
         LastName = lastName;
