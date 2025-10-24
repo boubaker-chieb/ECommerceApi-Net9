@@ -10,7 +10,7 @@ public class Order : BaseEntity
     public Customer Customer { get; private set; }
     public OrderStatus Status { get; private set; }
     public Money TotalAmount { get; private set; }
-    public Address ShippingAdress { get; private set; }
+    public Address ShippingAddress { get; private set; }
     public DateTime ShippedAt { get; private set; }
     public DateTime DeliveredAt { get; private set; }
     private List<OrderItem> _items = new();
@@ -19,7 +19,7 @@ public class Order : BaseEntity
     public Order(Guid customerId, Address shippingAdress)
     {
         CustomerId = customerId;
-        ShippingAdress = shippingAdress;
+        ShippingAddress = shippingAdress;
         Status = OrderStatus.Pending;
         TotalAmount = Money.Zero();
     }
